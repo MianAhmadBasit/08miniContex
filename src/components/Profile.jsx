@@ -5,10 +5,11 @@ function Profile() {
     
     const {user} = useContext(UserContext)
     
-    if (!user) return <div>please login</div>
+    if (!user.username) return <div>please login</div>
     
+else if (!user.username || !user.password) return <div>please enter username and password</div>
 
- return <div>Welcome {user.username} & {user.password}</div>
+ else return <div>Welcome {user.username} & {user.password}</div>
 }
 
 export default Profile
